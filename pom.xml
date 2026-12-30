@@ -6,6 +6,7 @@
 	<artifactId>screenwriting-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
+		<jacoco-maven-plugin-version>0.8.12</jacoco-maven-plugin-version>
 		<assertj-core-version>3.27.4</assertj-core-version>
 		<junit-version>4.13.2</junit-version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -33,4 +34,36 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.jacoco</groupId>
+					<artifactId>jacoco-maven-plugin</artifactId>
+					<version>${jacoco-maven-plugin-version}</version>
+					<executions>
+						<execution>
+							<goals>
+								<goal>prepare-agent</goal>
+								<goal>report</goal>
+							</goals>
+						</execution>
+					</executions>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
+	<profiles>
+		<profile>
+		<id>jacoco</id>
+		<build>
+			<plugins>
+				<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				</plugin>
+			</plugins>
+		</build>
+		</profile>
+	</profiles>
 </project>

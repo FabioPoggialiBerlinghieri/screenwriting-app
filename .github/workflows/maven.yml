@@ -9,9 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       COVERALLS_REPO_TOKEN: ${{ secrets.COVERALLS_TOKEN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -22,7 +25,9 @@ jobs:
       - name: Cache Maven packages
         uses: actions/cache@v4
         with:
-          path: ~/.m2
+          path: |
+            ~/.m2
+            ~/.sonar/cache
           key: ${{ runner.os }}-m2-jdk21-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2-
 
@@ -30,6 +35,13 @@ jobs:
         run: echo "ADDITIONAL_MAVEN_OPTIONS=-Pcoveralls" >> $GITHUB_ENV
         if: ${{ env.COVERALLS_REPO_TOKEN }}
 
+      - name: Set Sonar Maven Goal 
+        run: echo "SONARGOAL=sonar:sonar" >> $GITHUB_ENV 
+        if: ${{ env.SONAR_TOKEN }}
 
       - name: Build with Maven
-        run: mvn verify $ADDITIONAL_MAVEN_OPTIONS
+        run: >
+          mvn verify $ADDITIONAL_MAVEN_OPTIONS $SONARGOAL
+          -Dsonar.organization=fabiopoggialiberlinghieri
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.projectKey=FabioPoggialiBerlinghieri_screenwriting-app

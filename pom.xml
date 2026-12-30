@@ -6,6 +6,7 @@
 	<artifactId>screenwriting-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
+		<sonar-maven-plugin-version>5.0.0.4389</sonar-maven-plugin-version>
 		<coveralls-maven-plugin-version>4.5.0-M6</coveralls-maven-plugin-version>
 		<jacoco-maven-plugin-version>0.8.12</jacoco-maven-plugin-version>
 		<assertj-core-version>3.27.4</assertj-core-version>
@@ -58,6 +59,11 @@
 					<configuration>
 						<repoToken>${env.COVERALLS_REPO_TOKEN}</repoToken>
 					</configuration>
+				</plugin>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>${sonar-maven-plugin-version}</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>

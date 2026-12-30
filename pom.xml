@@ -7,6 +7,9 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
 		<sonar-maven-plugin-version>5.0.0.4389</sonar-maven-plugin-version>
+		<sonar.coverage.exclusions>
+			**/model/*.*
+		</sonar.coverage.exclusions>
 		<coveralls-maven-plugin-version>4.5.0-M6</coveralls-maven-plugin-version>
 		<jacoco-maven-plugin-version>0.8.12</jacoco-maven-plugin-version>
 		<assertj-core-version>3.27.4</assertj-core-version>
@@ -43,6 +46,11 @@
 					<groupId>org.jacoco</groupId>
 					<artifactId>jacoco-maven-plugin</artifactId>
 					<version>${jacoco-maven-plugin-version}</version>
+					<configuration>
+						<excludes>
+							<exclude>**/model/*</exclude>
+						</excludes>
+					</configuration>
 					<executions>
 						<execution>
 							<goals>

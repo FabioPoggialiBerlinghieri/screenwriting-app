@@ -79,6 +79,10 @@
 			<build>
 				<plugins>
 					<plugin>
+						<groupId>org.jacoco</groupId>
+						<artifactId>jacoco-maven-plugin</artifactId>
+					</plugin>
+					<plugin>
 						<groupId>com.github.hazendaz.maven</groupId>
 						<artifactId>coveralls-maven-plugin</artifactId>
 						<executions>

@@ -1,9 +1,9 @@
-package com.screenwriting.controller;
+package com.poggiali.screenwriting.controller;
 
 
 import static org.assertj.core.api.Assertions.assertThat;
-
 import org.junit.Test;
+
 
 public class SceneControllerTest {
 	

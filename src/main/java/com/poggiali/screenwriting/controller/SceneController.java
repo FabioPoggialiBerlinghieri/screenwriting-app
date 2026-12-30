@@ -1,4 +1,4 @@
-package com.screenwriting.controller;
+package com.poggiali.screenwriting.controller;
 
 public class SceneController {
 

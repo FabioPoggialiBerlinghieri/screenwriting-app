@@ -1,5 +1,7 @@
 package com.poggiali.screenwriting.model;
 
+import java.util.Objects;
+
 public class SceneCharacter {
 
 	private String id;
@@ -29,5 +31,29 @@ public class SceneCharacter {
 	public String getActorSurname() {
 		return actorSurname;
 	}
-	
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(actorName, actorSurname, id, name);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		SceneCharacter other = (SceneCharacter) obj;
+		return Objects.equals(actorName, other.actorName) && Objects.equals(actorSurname, other.actorSurname)
+				&& Objects.equals(id, other.id) && Objects.equals(name, other.name);
+	}
+
+	@Override
+	public String toString() {
+		return "Character [id=" + id + ", name=" + name + ", actorName=" + actorName + ", actorSurname="
+				+ actorSurname + "]";
+	}
+
 }

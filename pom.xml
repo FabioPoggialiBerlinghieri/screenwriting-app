@@ -6,6 +6,7 @@
 	<artifactId>screenwriting-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<properties>
+		<coveralls-maven-plugin-version>4.5.0-M6</coveralls-maven-plugin-version>
 		<jacoco-maven-plugin-version>0.8.12</jacoco-maven-plugin-version>
 		<assertj-core-version>3.27.4</assertj-core-version>
 		<junit-version>4.13.2</junit-version>
@@ -50,20 +51,47 @@
 						</execution>
 					</executions>
 				</plugin>
+				<plugin>
+					<groupId>com.github.hazendaz.maven</groupId>
+					<artifactId>coveralls-maven-plugin</artifactId>
+					<version>${coveralls-maven-plugin-version}</version>
+					<configuration>
+						<repoToken>${env.COVERALLS_REPO_TOKEN}</repoToken>
+					</configuration>
+				</plugin>
 			</plugins>
 		</pluginManagement>
 	</build>
 	<profiles>
 		<profile>
-		<id>jacoco</id>
-		<build>
-			<plugins>
-				<plugin>
-				<groupId>org.jacoco</groupId>
-				<artifactId>jacoco-maven-plugin</artifactId>
-				</plugin>
-			</plugins>
-		</build>
+			<id>jacoco</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.jacoco</groupId>
+						<artifactId>jacoco-maven-plugin</artifactId>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>coveralls</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>com.github.hazendaz.maven</groupId>
+						<artifactId>coveralls-maven-plugin</artifactId>
+						<executions>
+							<execution>
+								<phase>verify</phase>
+								<goals>
+									<goal>report</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
 		</profile>
 	</profiles>
 </project>

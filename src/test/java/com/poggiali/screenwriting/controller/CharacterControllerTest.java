@@ -88,9 +88,9 @@ public class CharacterControllerTest {
 	public void testGetAllCharacters_EmptyList() {
 		when(characterRepository.findAll())
 			.thenReturn(List.of());
-
+		
 		characterController.getAllCharacters();
-
+		
 		verify(characterView).showAllCharacters(List.of());
 	}
 

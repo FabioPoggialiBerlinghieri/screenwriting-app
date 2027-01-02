@@ -17,7 +17,7 @@ public class SceneController {
 	public void addScene(Scene scene) {
 		Scene existingScene = sceneRepository.findById(scene.getId());
 		if (existingScene !=  null) {
-			sceneView.showError("Already existing scene with id " + scene.getId(), existingScene);
+			sceneView.showError("Scene with id " + scene.getId() + " already exists.");
 			return;
 		}
 		sceneRepository.save(scene);
@@ -30,7 +30,7 @@ public class SceneController {
 
 	public void removeScene(Scene scene) {
 		if (sceneRepository.findById(scene.getId()) == null) {
-			sceneView.showError("No scene exists with id " + scene.getId(), scene);
+			sceneView.showError("No scene exists with id " + scene.getId());
 			return;
 		}
 		sceneRepository.delete(scene.getId());

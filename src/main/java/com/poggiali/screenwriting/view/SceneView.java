@@ -6,7 +6,7 @@ import com.poggiali.screenwriting.model.Scene;
 
 public interface SceneView {
 
-	void showError(String message, Scene scene);
+	void showError(String message);
 
 	void showAddedScene(Scene scene);
 

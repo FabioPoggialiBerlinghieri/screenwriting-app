@@ -18,7 +18,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 
 import com.poggiali.screenwriting.model.SceneCharacter;
 import com.poggiali.screenwriting.repository.CharacterRepository;
-import com.poggiali.screenwriting.view.CharacterView;
+import com.poggiali.screenwriting.view.CharacterDialogueView;
 
 @RunWith(MockitoJUnitRunner.class)
 public class CharacterControllerTest {
@@ -27,7 +27,7 @@ public class CharacterControllerTest {
 	private CharacterRepository characterRepository;
 	
 	@Mock
-	private CharacterView characterView;
+	private CharacterDialogueView characterView;
 	
 	@InjectMocks
 	private CharacterController characterController;
@@ -61,7 +61,7 @@ public class CharacterControllerTest {
 		verify(characterView)
 			.showError("Character with id " +
 					character.getId() +
-					" already exists", character);
+					" already exists");
 		verifyNoMoreInteractions(ignoreStubs(characterRepository));
 	}
 	

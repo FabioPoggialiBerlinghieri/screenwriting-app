@@ -63,7 +63,7 @@ public class SceneControllerTest {
 			.thenReturn(existingScene);
 		
 		sceneController.addScene(scene);
-		verify(sceneView).showError("Already existing scene with id " + scene.getId(), existingScene);
+		verify(sceneView).showError("Scene with id " + scene.getId() + " already exists.");
 		verifyNoMoreInteractions(ignoreStubs(sceneRepository));
 	}
 	
@@ -95,7 +95,7 @@ public class SceneControllerTest {
 		
 		sceneController.removeScene(scene);
 		
-		verify(sceneView).showError("No scene exists with id " + scene.getId(), scene);
+		verify(sceneView).showError("No scene exists with id " + scene.getId());
 		verifyNoMoreInteractions(ignoreStubs(sceneRepository));
 	}
 
